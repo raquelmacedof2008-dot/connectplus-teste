@@ -1,0 +1,32 @@
+# Deploy no Render: New + > Blueprint > selecione o repositório.
+# Variáveis com sync: false são preenchidas no painel do Render.
+services:
+  - type: web
+    name: connectplus-api
+    runtime: python
+    plan: free
+    rootDir: ConnectPlus_final
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_SENHA
+        sync: false
+      - key: ADMIN2_EMAIL
+        sync: false
+      - key: ADMIN2_SENHA
+        sync: false
+      - key: COLABORADOR_EMAIL
+        sync: false
+      - key: COLABORADOR_SENHA
+        sync: false
