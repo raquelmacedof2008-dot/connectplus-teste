@@ -1,9 +1,8 @@
 from contextlib import asynccontextmanager
-from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
+from fastapi.responses import JSONResponse, RedirectResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from sqlalchemy import select
 
@@ -81,17 +80,7 @@ def health():
     )
 
 
-PAGINA_WEB = Path(__file__).parent / "static" / "index.html"
-
-
 @app.get("/", include_in_schema=False)
 def inicio():
-    """O endereço principal abre a interface web."""
-    return RedirectResponse(url="/app")
-
-
-@app.get("/app", include_in_schema=False, response_class=HTMLResponse)
-def interface_web():
-    """Interface web opcional (diferencial): usa as mesmas rotas e permissões da API."""
-    corpo = PAGINA_WEB.read_text(encoding="utf-8")
-    return HTMLResponse('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">' + corpo + "</html>")
+    """O endereço principal abre a documentação (Swagger)."""
+    return RedirectResponse(url="/docs")
