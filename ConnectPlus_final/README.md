@@ -40,9 +40,8 @@ ConnectPlus_final/
 │   ├── deps.py             # usuário autenticado e exigência de perfil
 │   ├── error_handlers.py   # formato único das respostas de erro
 │   ├── responses.py        # erros documentados no Swagger
-│   ├── static/index.html   # interface web opcional (diferencial), em /app
 │   └── routers/            # auth.py e comunicados.py
-├── tests/                  # 42 testes automatizados
+├── tests/                  # 41 testes automatizados
 ├── docs/                   # matriz de permissões
 ├── .env.example            # modelo de configuração, sem segredos
 ├── render.yaml             # deploy no Render
@@ -173,7 +172,7 @@ Todas as falhas seguem o mesmo formato; erros de validação (422) também traze
 python -m pytest -v
 ```
 
-42 testes, todos aprovados. Os testes usam um banco SQLite temporário, separado do banco de desenvolvimento.
+41 testes, todos aprovados. Os testes usam um banco SQLite temporário, separado do banco de desenvolvimento.
 
 | Arquivo | Testes | O que cobre |
 |---|---|---|
@@ -181,20 +180,9 @@ python -m pytest -v
 | `test_autorizacao.py` | 9 | Perfis, 401 x 403, regra do autor, campos proibidos |
 | `test_comunicados.py` | 7 | CRUD, 404, validação, persistência após reiniciar |
 | `test_qualidade.py` | 10 | Validações e formato padronizado dos erros |
-| `test_configuracao.py` | 10 | Produção sem segredos, contas de produção, URL do PostgreSQL, `/health`, interface web |
+| `test_configuracao.py` | 9 | Produção sem segredos, contas de produção, URL do PostgreSQL, `/health`, endereço principal |
 
 Para rodar contra um PostgreSQL de testes: `TEST_DATABASE_URL=postgresql://usuario:senha@host/banco_teste python -m pytest`.
-
-## Interface web (diferencial)
-
-O back-end é a entrega principal. Como diferencial, a própria API serve uma tela simples em **`/app`** (o endereço principal `/` abre essa tela). Ela usa as mesmas rotas, o mesmo JWT e as mesmas permissões da API, sem nenhuma regra própria:
-
-- login com e-mail e senha (`POST /auth/login`);
-- mural de comunicados; o administrador publica, edita e exclui os próprios;
-- quadro "O que este perfil pode fazer" e a opção **Mostrar ações bloqueadas**, que envia a requisição proibida para mostrar o 403 vindo do back-end;
-- registro das últimas requisições, com o código HTTP de cada uma.
-
-Não há build nem dependência extra: é um único arquivo HTML em `app/static/`.
 
 ## 13. Deploy (Render + Neon)
 
@@ -215,7 +203,7 @@ Não use SQLite no Render: o disco do plano gratuito é apagado a cada reinício
 | 1ª — Autenticação e segurança | Usuários, bcrypt, login JWT com expiração de 60 min, `/auth/me`, rotas protegidas |
 | 2ª — Autorização e testes | Perfis administrador e colaborador, matriz de permissões, regra do autor, 22 testes |
 | 3ª — Qualidade | Validações de tamanho e espaços, erros padronizados, documentação do Swagger, Docker; 32 testes |
-| Final | Configuração central, PostgreSQL em produção, contas iniciais seguras, `/health`, deploy no Render, interface web opcional; 42 testes |
+| Final | Configuração central, PostgreSQL em produção, contas iniciais seguras, `/health`, deploy no Render; 41 testes |
 
 ## 15. Integrantes
 
