@@ -61,16 +61,8 @@ def test_health_confirma_api_e_banco(client):
     assert resposta.json()["banco"] == "ok"
 
 
-def test_interface_web_e_servida_pela_api(client):
-    resposta = client.get("/app")
-
-    assert resposta.status_code == 200
-    assert resposta.headers["content-type"].startswith("text/html")
-    assert "Central de Comunicados Corporativos" in resposta.text
-
-
-def test_endereco_principal_abre_a_interface(client):
+def test_endereco_principal_abre_a_documentacao(client):
     resposta = client.get("/", follow_redirects=False)
 
     assert resposta.status_code in (302, 307)
-    assert resposta.headers["location"] == "/app"
+    assert resposta.headers["location"] == "/docs"
