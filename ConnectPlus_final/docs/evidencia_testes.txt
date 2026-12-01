@@ -1,0 +1,52 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+rootdir: /home/claude/connectplus/ConnectPlus_final
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.13.3, anyio-4.15.1
+collecting ... collected 42 items
+
+tests/test_autenticacao.py::test_login_admin_retorna_token PASSED        [  2%]
+tests/test_autenticacao.py::test_login_senha_errada_retorna_401 PASSED   [  4%]
+tests/test_autenticacao.py::test_login_email_inexistente_retorna_401 PASSED [  7%]
+tests/test_autenticacao.py::test_me_sem_token_retorna_401 PASSED         [  9%]
+tests/test_autenticacao.py::test_me_com_token_invalido_retorna_401 PASSED [ 11%]
+tests/test_autenticacao.py::test_me_retorna_perfil_e_nao_expoe_senha PASSED [ 14%]
+tests/test_autorizacao.py::test_admin_publica_comunicado_e_vira_autor PASSED [ 16%]
+tests/test_autorizacao.py::test_colaborador_nao_publica_403 PASSED       [ 19%]
+tests/test_autorizacao.py::test_colaborador_nao_edita_403 PASSED         [ 21%]
+tests/test_autorizacao.py::test_colaborador_nao_exclui_403 PASSED        [ 23%]
+tests/test_autorizacao.py::test_sem_token_e_401_e_nao_403 PASSED         [ 26%]
+tests/test_autorizacao.py::test_nao_e_possivel_escolher_autor_nem_perfil PASSED [ 28%]
+tests/test_autorizacao.py::test_admin_nao_edita_comunicado_de_outro_admin_403 PASSED [ 30%]
+tests/test_autorizacao.py::test_admin_nao_exclui_comunicado_de_outro_admin_403 PASSED [ 33%]
+tests/test_autorizacao.py::test_admin_le_comunicado_de_outro_admin_200 PASSED [ 35%]
+tests/test_comunicados.py::test_colaborador_lista_comunicados_200 PASSED [ 38%]
+tests/test_comunicados.py::test_listar_sem_token_retorna_401 PASSED      [ 40%]
+tests/test_comunicados.py::test_consultar_inexistente_retorna_404 PASSED [ 42%]
+tests/test_comunicados.py::test_titulo_ausente_ou_vazio_retorna_422 PASSED [ 45%]
+tests/test_comunicados.py::test_admin_atualiza_comunicado_200 PASSED     [ 47%]
+tests/test_comunicados.py::test_admin_exclui_e_depois_404 PASSED         [ 50%]
+tests/test_comunicados.py::test_dados_persistem_apos_reiniciar_aplicacao PASSED [ 52%]
+tests/test_configuracao.py::test_producao_sem_secret_key_nao_inicia PASSED [ 54%]
+tests/test_configuracao.py::test_producao_sem_database_url_nao_inicia PASSED [ 57%]
+tests/test_configuracao.py::test_producao_com_secret_key_curta_nao_inicia PASSED [ 59%]
+tests/test_configuracao.py::test_producao_nao_cria_contas_de_demonstracao PASSED [ 61%]
+tests/test_configuracao.py::test_producao_recusa_senha_inicial_fraca PASSED [ 64%]
+tests/test_configuracao.py::test_url_do_postgres_usa_driver_psycopg[postgres://u:s@host/db] PASSED [ 66%]
+tests/test_configuracao.py::test_url_do_postgres_usa_driver_psycopg[postgresql://u:s@host/db] PASSED [ 69%]
+tests/test_configuracao.py::test_health_confirma_api_e_banco PASSED      [ 71%]
+tests/test_configuracao.py::test_interface_web_e_servida_pela_api PASSED [ 73%]
+tests/test_configuracao.py::test_endereco_principal_abre_a_interface PASSED [ 76%]
+tests/test_qualidade.py::test_criar_comunicado_remove_espacos_externos PASSED [ 78%]
+tests/test_qualidade.py::test_conteudo_vazio_retorna_422_padronizado PASSED [ 80%]
+tests/test_qualidade.py::test_titulo_acima_do_limite_retorna_422 PASSED  [ 83%]
+tests/test_qualidade.py::test_conteudo_acima_do_limite_retorna_422 PASSED [ 85%]
+tests/test_qualidade.py::test_atualizacao_sem_campos_retorna_422 PASSED  [ 88%]
+tests/test_qualidade.py::test_atualizacao_com_texto_em_branco_retorna_422 PASSED [ 90%]
+tests/test_qualidade.py::test_campo_extra_na_atualizacao_retorna_422 PASSED [ 92%]
+tests/test_qualidade.py::test_erro_404_tem_formato_padronizado PASSED    [ 95%]
+tests/test_qualidade.py::test_erro_401_tem_formato_padronizado PASSED    [ 97%]
+tests/test_qualidade.py::test_login_invalido_tem_formato_padronizado PASSED [100%]
+
+============================== 42 passed in 2.86s ==============================
