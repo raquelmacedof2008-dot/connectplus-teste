@@ -2,6 +2,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, RedirectResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from sqlalchemy import select
@@ -60,6 +61,13 @@ app = FastAPI(
         {"name": "Comunicados", "description": "Publicação, consulta, atualização e exclusão de comunicados."},
         {"name": "Status", "description": "Verificação de funcionamento da API e do banco."},
     ],
+)
+# CORS: libera o front-end (outro endereço) para chamar a API pelo navegador.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.origens_front,
+    allow_methods=["GET", "POST", "PUT", "DELETE"],
+    allow_headers=["Authorization", "Content-Type"],
 )
 app.add_exception_handler(StarletteHTTPException, http_exception_handler)
 app.add_exception_handler(RequestValidationError, validation_exception_handler)

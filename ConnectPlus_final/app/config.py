@@ -45,6 +45,7 @@ class Configuracao:
     algoritmo: str
     expira_minutos: int
     contas_iniciais: list[ContaInicial] = field(default_factory=list)
+    origens_front: list[str] = field(default_factory=list)
 
     @property
     def producao(self) -> bool:
@@ -79,6 +80,19 @@ def _contas_de_producao(env: Mapping[str, str]) -> list[ContaInicial]:
     return contas
 
 
+ORIGENS_DESENVOLVIMENTO = ["http://localhost:5173", "http://127.0.0.1:5173"]
+
+
+def _origens_front(env: Mapping[str, str], producao: bool) -> list[str]:
+    """Endereços do front-end que podem chamar a API pelo navegador (CORS).
+
+    FRONTEND_ORIGINS aceita vários endereços separados por vírgula.
+    Fora de produção, o servidor do Vite (porta 5173) já vem liberado.
+    """
+    informadas = [o.strip().rstrip("/") for o in env.get("FRONTEND_ORIGINS", "").split(",") if o.strip()]
+    return informadas if producao else ORIGENS_DESENVOLVIMENTO + informadas
+
+
 def ler_configuracao(env: Mapping[str, str]) -> Configuracao:
     ambiente = env.get("ENVIRONMENT", "development").lower()
     if ambiente not in AMBIENTES:
@@ -106,6 +120,7 @@ def ler_configuracao(env: Mapping[str, str]) -> Configuracao:
         algoritmo=env.get("JWT_ALGORITHM", "HS256"),
         expira_minutos=int(env.get("ACCESS_TOKEN_EXPIRE_MINUTES", "60")),
         contas_iniciais=_contas_de_producao(env) if producao else list(CONTAS_DEMONSTRACAO),
+        origens_front=_origens_front(env, producao),
     )
 
 
