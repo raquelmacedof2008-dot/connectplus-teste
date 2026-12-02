@@ -75,7 +75,7 @@ export default function Mural({ sessao, aoSair }) {
         </div>
       )}
 
-      {carregando && <p className="texto-suave">Carregando comunicados… (a API gratuita pode levar até 1 minuto para acordar)</p>}
+      {carregando && <p className="texto-suave">Carregando comunicados… (na primeira vez pode levar até 1 minuto)</p>}
 
       {!carregando && visiveis.length === 0 && (
         <div className="vazio">

@@ -37,7 +37,7 @@ export default function Perfil({ sessao }) {
               </li>
             ))}
           </ul>
-          <p className="aviso">Quem decide é sempre a API: mesmo que alguém tente pelo Swagger, o bloqueio responde 403.</p>
+          <p className="aviso">Essas permissões são conferidas pelo sistema a cada ação, não só nesta tela.</p>
         </section>
       </div>
     </main>

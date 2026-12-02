@@ -49,9 +49,9 @@ export default function Entrar({ aoEntrar }) {
             tudo num só lugar, sem e-mail perdido nem grupo lotado.
           </p>
           <ul className="selos">
-            <li>Acesso com token JWT</li>
-            <li>Senhas protegidas com bcrypt</li>
-            <li>Dois perfis de acesso</li>
+            <li>Todos os avisos num só lugar</li>
+            <li>Só quem publicou altera</li>
+            <li>Acesso exclusivo da equipe</li>
           </ul>
         </section>
 
