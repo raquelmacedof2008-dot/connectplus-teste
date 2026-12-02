@@ -1,0 +1,49 @@
+name: Testes
+
+# Roda sozinho a cada envio ao GitHub: testes da API e build do front-end.
+on:
+  push:
+  pull_request:
+
+jobs:
+  api:
+    name: API (pytest)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ConnectPlus_final
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependências
+        run: python -m pip install -r requirements.txt
+
+      - name: Executar testes
+        run: python -m pytest -v
+
+  front:
+    name: Front-end (build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ConnectPlus_front
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Gerar a versão de produção
+        run: npm run build
