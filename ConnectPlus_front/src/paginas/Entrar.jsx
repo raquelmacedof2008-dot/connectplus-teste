@@ -48,11 +48,6 @@ export default function Entrar({ aoEntrar }) {
             Administradores publicam e cuidam dos próprios comunicados. Colaboradores acompanham
             tudo num só lugar, sem e-mail perdido nem grupo lotado.
           </p>
-          <ul className="selos">
-            <li>Todos os avisos num só lugar</li>
-            <li>Só quem publicou altera</li>
-            <li>Acesso exclusivo da equipe</li>
-          </ul>
         </section>
 
         <form className="cartao-login" onSubmit={aoEnviarFormulario} noValidate>
