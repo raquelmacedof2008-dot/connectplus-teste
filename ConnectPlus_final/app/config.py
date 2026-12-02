@@ -77,6 +77,17 @@ def _contas_de_producao(env: Mapping[str, str]) -> list[ContaInicial]:
         if len(senha) < SENHA_MINIMA_PRODUCAO:
             raise RuntimeError(f"{prefixo}_SENHA deve ter pelo menos {SENHA_MINIMA_PRODUCAO} caracteres.")
         contas.append(ContaInicial(nome, email.strip().lower(), senha, perfil))
+
+    # Conta extra opcional (ex.: um integrante testando), com nome e perfil próprios.
+    email, senha = env.get("EXTRA_EMAIL"), env.get("EXTRA_SENHA")
+    if email and senha:
+        perfil = env.get("EXTRA_PERFIL", "colaborador").strip().lower()
+        if perfil not in ("administrador", "colaborador"):
+            raise RuntimeError("EXTRA_PERFIL deve ser administrador ou colaborador.")
+        if len(senha) < SENHA_MINIMA_PRODUCAO:
+            raise RuntimeError(f"EXTRA_SENHA deve ter pelo menos {SENHA_MINIMA_PRODUCAO} caracteres.")
+        nome = env.get("EXTRA_NOME", "").strip() or "Conta extra"
+        contas.append(ContaInicial(nome, email.strip().lower(), senha, perfil))
     return contas
 
 
