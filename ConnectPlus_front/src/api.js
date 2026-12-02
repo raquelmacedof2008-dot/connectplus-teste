@@ -28,7 +28,7 @@ async function chamar(caminho, { metodo = 'GET', token, corpo, formulario } = {}
   try {
     resposta = await fetch(API_URL + caminho, { method: metodo, headers: cabecalhos, body });
   } catch {
-    throw new ErroApi(0, 'Não foi possível falar com a API. Ela pode estar acordando (até 1 minuto). Tente de novo.');
+    throw new ErroApi(0, 'Não foi possível conectar. O sistema pode estar iniciando (até 1 minuto). Tente de novo.');
   }
 
   if (resposta.status === 204) return null; // exclusão: sem conteúdo
