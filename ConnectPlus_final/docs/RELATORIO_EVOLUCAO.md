@@ -14,7 +14,7 @@ API em FastAPI com a estrutura do projeto, as entidades `Usuario` e `Comunicado`
 | 1ª | Autenticação e segurança | Senhas com bcrypt; login com JWT (`POST /auth/login`) e expiração de 60 min; `GET /auth/me`; rotas protegidas (401) | — |
 | 2ª | Autorização e testes iniciais | Perfis `administrador` e `colaborador`; matriz de permissões; 403 para quem não tem permissão; regra do autor (só quem publicou edita ou exclui); autor sempre vem do token | 22 |
 | 3ª | Qualidade e documentação | Validações de tamanho e de texto vazio; formato único de erro `{"error": {"code", "message", "details"}}`; Swagger com resumos, exemplos e erros de cada rota; Docker | 32 |
-| Final | Produção | Configuração central por variáveis de ambiente; PostgreSQL (Neon) em produção; API não inicia sem `SECRET_KEY` forte e `DATABASE_URL`; contas de demonstração desligadas em produção; `/health`; deploy no Render com HTTPS; CORS para o front-end | 46 |
+| Final | Produção | Configuração central por variáveis de ambiente; PostgreSQL (Neon) em produção; API não inicia sem `SECRET_KEY` forte e `DATABASE_URL`; contas de demonstração desligadas em produção; `/health`; deploy no Render com HTTPS; CORS para o front-end | 48 |
 
 ## Antes e depois
 
@@ -24,7 +24,7 @@ API em FastAPI com a estrutura do projeto, as entidades `Usuario` e `Comunicado`
 | Senhas | — | Hash bcrypt, nunca devolvidas pela API |
 | Permissões | Todos podiam tudo | Matriz por perfil (403) e regra do autor |
 | Erros | Formato padrão do framework | Formato único com código, mensagem e detalhes |
-| Testes | Nenhum | 46 testes automatizados (pytest) |
+| Testes | Nenhum | 48 testes automatizados (pytest) |
 | Documentação | Swagger automático | Swagger descrito rota a rota + README técnico |
 | Banco | SQLite local | SQLite no desenvolvimento, PostgreSQL em produção |
 | Publicação | Local | Render + Neon, URL pública com HTTPS e dados persistidos |
