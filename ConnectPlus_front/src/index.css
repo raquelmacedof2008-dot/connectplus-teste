@@ -150,8 +150,6 @@ input:focus-visible, textarea:focus-visible { outline: 3px solid var(--coral); o
 }
 .destaque { color: var(--coral); }
 .entrar-texto { font-size: 18px; line-height: 1.55; color: #c4c8dc; max-width: 560px; }
-.selos { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
-.selos li { padding: 9px 15px; border: 1px solid #2e3354; border-radius: 999px; font-size: 14px; color: #e4e6f0; }
 .cartao-login {
   flex: 1 1 360px;
   max-width: 440px;
