@@ -41,7 +41,7 @@ ConnectPlus_final/
 │   ├── error_handlers.py   # formato único das respostas de erro
 │   ├── responses.py        # erros documentados no Swagger
 │   └── routers/            # auth.py e comunicados.py
-├── tests/                  # 46 testes automatizados
+├── tests/                  # 48 testes automatizados
 ├── docs/                   # matriz de permissões, relatório de evolução, evidência dos testes
 ├── .env.example            # modelo de configuração, sem segredos
 ├── render.yaml             # deploy no Render
@@ -87,6 +87,7 @@ uvicorn app.main:app --reload
 | `ADMIN_EMAIL`, `ADMIN_SENHA` | em produção | Primeiro administrador |
 | `ADMIN2_EMAIL`, `ADMIN2_SENHA` | não | Segundo administrador (demonstra a regra do autor) |
 | `COLABORADOR_EMAIL`, `COLABORADOR_SENHA` | não | Conta de colaborador |
+| `EXTRA_NOME`, `EXTRA_EMAIL`, `EXTRA_SENHA`, `EXTRA_PERFIL` | não | Conta extra opcional, com nome e perfil (`administrador` ou `colaborador`) |
 | `FRONTEND_ORIGINS` | não | Endereços do front-end liberados no CORS, separados por vírgula (em desenvolvimento, `http://localhost:5173` já vem liberado) |
 
 Em produção a API **não inicia** sem `DATABASE_URL` e `SECRET_KEY`, e recusa senhas iniciais com menos de 8 caracteres. Gere uma chave com `python -c "import secrets; print(secrets.token_urlsafe(48))"`.
@@ -173,7 +174,7 @@ Todas as falhas seguem o mesmo formato; erros de validação (422) também traze
 python -m pytest -v
 ```
 
-46 testes, todos aprovados. Os testes usam um banco SQLite temporário, separado do banco de desenvolvimento.
+48 testes, todos aprovados. Os testes usam um banco SQLite temporário, separado do banco de desenvolvimento.
 
 | Arquivo | Testes | O que cobre |
 |---|---|---|
@@ -181,7 +182,7 @@ python -m pytest -v
 | `test_autorizacao.py` | 9 | Perfis, 401 x 403, regra do autor, campos proibidos |
 | `test_comunicados.py` | 7 | CRUD, 404, validação, persistência após reiniciar |
 | `test_qualidade.py` | 10 | Validações e formato padronizado dos erros |
-| `test_configuracao.py` | 12 | Produção sem segredos, contas de produção, URL do PostgreSQL, `/health`, endereço principal, CORS |
+| `test_configuracao.py` | 14 | Produção sem segredos, contas de produção, URL do PostgreSQL, `/health`, endereço principal, CORS |
 
 **Testes automáticos no GitHub:** a cada envio, o GitHub Actions (`.github/workflows/testes.yml`) roda esta suíte e gera a versão de produção do front-end. As versões das bibliotecas ficam fixas no `requirements.txt`, para o deploy instalar sempre as mesmas.
 
@@ -212,7 +213,7 @@ Relatório completo: [`docs/RELATORIO_EVOLUCAO.md`](docs/RELATORIO_EVOLUCAO.md).
 | 1ª — Autenticação e segurança | Usuários, bcrypt, login JWT com expiração de 60 min, `/auth/me`, rotas protegidas |
 | 2ª — Autorização e testes | Perfis administrador e colaborador, matriz de permissões, regra do autor, 22 testes |
 | 3ª — Qualidade | Validações de tamanho e espaços, erros padronizados, documentação do Swagger, Docker; 32 testes |
-| Final | Configuração central, PostgreSQL em produção, contas iniciais seguras, `/health`, deploy no Render, CORS para o front-end; 46 testes |
+| Final | Configuração central, PostgreSQL em produção, contas iniciais seguras, `/health`, deploy no Render, CORS para o front-end; 48 testes |
 
 ## 15. Integrantes
 
