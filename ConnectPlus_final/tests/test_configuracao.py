@@ -66,3 +66,29 @@ def test_endereco_principal_abre_a_documentacao(client):
 
     assert resposta.status_code in (302, 307)
     assert resposta.headers["location"] == "/docs"
+
+
+def test_front_end_liberado_pelo_cors(client):
+    resposta = client.options(
+        "/comunicados",
+        headers={"Origin": "http://localhost:5173", "Access-Control-Request-Method": "GET"},
+    )
+
+    assert resposta.headers["access-control-allow-origin"] == "http://localhost:5173"
+
+
+def test_site_desconhecido_nao_e_liberado_pelo_cors(client):
+    resposta = client.get("/health", headers={"Origin": "https://site-estranho.com"})
+
+    assert "access-control-allow-origin" not in resposta.headers
+
+
+def test_producao_libera_so_o_front_informado():
+    cfg = ler_configuracao({
+        "ENVIRONMENT": "production",
+        "DATABASE_URL": "postgresql://u:s@h/db",
+        "SECRET_KEY": CHAVE_FORTE,
+        "FRONTEND_ORIGINS": "https://connectplus-front.onrender.com/",
+    })
+
+    assert cfg.origens_front == ["https://connectplus-front.onrender.com"]

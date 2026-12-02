@@ -32,3 +32,31 @@ def test_me_retorna_perfil_e_nao_expoe_senha(client, h_colab):
     assert r.status_code == 200
     assert r.json()["perfil"] == "colaborador"
     assert "senha" not in str(r.json()).lower() and "hash" not in str(r.json()).lower()
+
+
+def test_token_expirado_retorna_401(client):
+    from datetime import datetime, timedelta, timezone
+
+    import jwt
+
+    from app.security import ALGORITHM, SECRET_KEY
+
+    vencido = jwt.encode(
+        {"sub": "1", "exp": datetime.now(timezone.utc) - timedelta(minutes=1)},
+        SECRET_KEY,
+        algorithm=ALGORITHM,
+    )
+    r = client.get("/auth/me", headers={"Authorization": f"Bearer {vencido}"})
+    assert r.status_code == 401
+
+
+def test_senha_e_guardada_com_hash_bcrypt(client):
+    from sqlalchemy import select
+
+    from app.database import SessionLocal
+    from app.models import Usuario
+
+    with SessionLocal() as db:
+        usuario = db.scalar(select(Usuario).where(Usuario.email == ADMIN[0]))
+    assert usuario.senha_hash != ADMIN[1]
+    assert usuario.senha_hash.startswith("$2b$")
