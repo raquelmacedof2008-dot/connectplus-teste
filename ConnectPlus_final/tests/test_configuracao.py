@@ -92,3 +92,31 @@ def test_producao_libera_so_o_front_informado():
     })
 
     assert cfg.origens_front == ["https://connectplus-front.onrender.com"]
+
+
+def test_producao_cria_conta_extra_com_nome_e_perfil():
+    cfg = ler_configuracao({
+        "ENVIRONMENT": "production",
+        "DATABASE_URL": "postgresql://u:s@h/db",
+        "SECRET_KEY": CHAVE_FORTE,
+        "EXTRA_NOME": "David William",
+        "EXTRA_EMAIL": "David@Exemplo.com",
+        "EXTRA_SENHA": "SenhaForte#2026",
+        "EXTRA_PERFIL": "administrador",
+    })
+
+    assert [(c.nome, c.email, c.perfil) for c in cfg.contas_iniciais] == [
+        ("David William", "david@exemplo.com", "administrador")
+    ]
+
+
+def test_conta_extra_recusa_perfil_invalido():
+    with pytest.raises(RuntimeError, match="EXTRA_PERFIL"):
+        ler_configuracao({
+            "ENVIRONMENT": "production",
+            "DATABASE_URL": "postgresql://u:s@h/db",
+            "SECRET_KEY": CHAVE_FORTE,
+            "EXTRA_EMAIL": "x@exemplo.com",
+            "EXTRA_SENHA": "SenhaForte#2026",
+            "EXTRA_PERFIL": "dono",
+        })
